@@ -5,4 +5,4 @@ __pycache__/
 data/
 *.log
 .env
-"@ | Set-Content .gitignore
+"@ | Set-Content .gitignore*.zip
