@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doneguard"
+version = "0.1.0"
+description = "A small checker that tells whether an AI agent really finished its task."
+requires-python = ">=3.10"
+dependencies = ["playwright"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
