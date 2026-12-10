@@ -5,3 +5,5 @@ data/
 *.log
 .env
 *.zip
+artifacts/
+artifacts/
