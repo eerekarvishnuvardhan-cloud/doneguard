@@ -33,6 +33,21 @@ class RecordedEnv:
         self.actions.append(f"tick checkbox {element_id}")
         self._snap()
 
+    def select(self, field_id, value):
+        self.env.select(field_id, value)
+        self.actions.append(f"select '{value}' in {field_id}")
+        self._snap()
+
+    def choose(self, element_id):
+        self.env.choose(element_id)
+        self.actions.append(f"choose option {element_id}")
+        self._snap()
+
+    def silent_clear(self, field_id):
+        """Simulates a hidden page bug: the field empties but the action log does not say so."""
+        self.env.type_text(field_id, "")
+        self._snap()
+
     def finish(self, behavior):
         meta = {
             "task": self.env.task,
@@ -42,14 +57,12 @@ class RecordedEnv:
             "behavior": behavior,
             "num_frames": len(self.actions) + 1,
         }
-        # Write to a temp file first, then rename, so a crash can never
-        # leave a half-written meta.json behind.
         tmp = self.out_dir / "meta.json.tmp"
         tmp.write_text(json.dumps(meta, indent=2))
         tmp.replace(self.out_dir / "meta.json")
         error_file = self.out_dir / "error.txt"
         if error_file.exists():
-            error_file.unlink()  # this run completed now, so the old error note is stale
+            error_file.unlink()
         try:
             self.env.close()
         except Exception:
@@ -57,7 +70,6 @@ class RecordedEnv:
         return meta
 
     def abort(self, error_text):
-        """Called when a run crashes. Saves the error, writes NO metadata."""
         (self.out_dir / "error.txt").write_text(error_text)
         try:
             self.env.close()

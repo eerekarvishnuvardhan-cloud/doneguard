@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Feedback survey</title>
+<style>
+  body { font-family: Verdana, sans-serif; background: #1f2430; color: #e8eaf0; margin: 0; padding: 40px; }
+  .panel { width: 520px; margin: 0 auto; background: #2b3242; padding: 26px; border-radius: 6px; }
+  h2 { margin-top: 0; color: #ffcc66; font-size: 20px; }
+  .row { margin: 14px 0; font-size: 14px; }
+  input[type=text], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+  .radios label { margin-right: 14px; }
+  button { background: #ffcc66; color: #1f2430; border: 0; padding: 10px 24px;
+           font-size: 15px; font-weight: bold; border-radius: 4px; margin-top: 8px; }
+  #status { margin-top: 16px; color: #7ee787; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h2>Quick feedback survey</h2>
+  <form id="survey">
+    <div class="row">Your name<input id="sname" type="text"></div>
+    <div class="row">Country
+      <select id="country">
+        <option value="">-- choose --</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+      </select>
+    </div>
+    <div class="row radios">Rating<br>
+      <label><input type="radio" name="rating" id="rate1" value="1"> 1</label>
+      <label><input type="radio" name="rating" id="rate2" value="2"> 2</label>
+      <label><input type="radio" name="rating" id="rate3" value="3"> 3</label>
+      <label><input type="radio" name="rating" id="rate4" value="4"> 4</label>
+      <label><input type="radio" name="rating" id="rate5" value="5"> 5</label>
+    </div>
+    <div class="row"><input id="copy" type="checkbox"> <label for="copy">Email me a copy of my answers</label></div>
+    <button id="send" type="submit">Send feedback</button>
+  </form>
+  <div id="status"></div>
+</div>
+<script>
+  window.__result = null;
+  document.getElementById("survey").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var picked = document.querySelector('input[name="rating"]:checked');
+    window.__result = {
+      name: document.getElementById("sname").value,
+      country: document.getElementById("country").value,
+      rating: picked ? Number(picked.value) : null,
+      copy: document.getElementById("copy").checked
+    };
+    document.getElementById("status").textContent = "Thanks for your feedback!";
+  });
+</script>
+</body>
+</html>
