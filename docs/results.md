@@ -1,19 +1,13 @@
-# Results so far
+| System | Accuracy | Balanced | False "done" caught | Real "done" confirmed |
+|---|---:|---:|---:|---:|
+| Always answer DONE | 24% (15/63) | 50% | 0/48 | 15/15 |
+| Always answer NOT_DONE | 76% (48/63) | 50% | 48/48 | 0/15 |
+| v2 LoRA adapter | 46% (29/63) | 65% | 14/48 | 15/15 |
+| Base model + old rating question | 95% (60/63) | 92% | 47/48 | 13/15 |
+| Base model without rating check | 81% (51/63) | 88% | 36/48 | 15/15 |
+| Base model + fixed rating coordinates | 76% (48/63) | 50% | 48/48 | 0/15 |
+| Base model + layout coordinates | 100% (63/63) | 100% | 48/48 | 15/15 |
+| Base model + pixel colour rating at layout coordinates | 100% (63/63) | 100% | 48/48 | 15/15 |
 
-**Setup:** scripted test robot (6 failure types), one web-form task, 300 runs.
-Split: 210 train / 45 val / 45 test. Checker: Qwen2-VL-2B with LoRA, trained 2 epochs on a free Colab T4.
-
-| System | Accuracy | False "done" caught | Real "done" confirmed |
-|---|---|---|---|
-| Trust the robot's claim | 40% (18/45) | 0/27 | 18/18 |
-| Untrained model | 40% (18/45) | 0/27 | 18/18 |
-| Fine-tuned checker | 96% (43/45) | 25/27 | 18/18 |
-
-Both errors were `typo_email` cases (missing "@").
-
-## Limitations
-
-- The test set has only 45 examples, so results can move by several points.
-- The test uses the same page layout and the same six mistake types as training.
-- The mistakes come from a scripted robot, not a real AI agent.
-- These numbers show the pipeline works. They are not evidence of general performance.
+The fixed-coordinates row rejected every example, so its 76% equals always answering NOT_DONE and shows no skill.
+The gap between the old rating question (60/63) and layout coordinates (63/63) is 3 examples, too small to call a reliable difference at this sample size.

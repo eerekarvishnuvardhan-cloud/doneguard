@@ -1,0 +1,132 @@
+﻿File:      C:\Users\DELL\Downloads\heldout_results.json
+Dataset:   HELD-OUT (1024x768, held-out names)
+Layout:    window [1024, 768], display scale 1
+Top-level keys in the file: ['adapter', 'dataset_kind', 'layout', 'ratings', 'records']
+Examples:  63  (15 truly DONE, 48 truly NOT_DONE)
+By behavior: careful 15, forgot_copy 6, forgot_country 6, forgot_name 6, forgot_rating 6,
+  forgot_submit 6, silent_wipe 6, wrong_country 6, wrong_rating 6
+Note: rule-* rows are recomputed from the stored answers with the same rule as Cell 6; the file
+  stores no verdicts for them.
+
+=== 1. Accuracy and balanced accuracy ===
+method            accuracy  balanced  correct  wrong
+always-DONE            24%       50%       15     48
+always-NOT_DONE        76%       50%       48     15
+adapter                46%       65%       29     34
+rule-old               95%       92%       60      3
+rule-norating          81%       88%       51     12
+rule-fixed             76%       50%       48     15
+rule-layout           100%      100%       63      0
+rule-pixel            100%      100%       63      0
+(balanced = average of 'bad runs caught' and 'real DONE confirmed'; 50% means no better than a coin flip)
+
+=== 2. What each method predicted ===
+method           said DONE  said NOT  other |    caught  confirmed  wrongly  wrongly
+                                            |  bad runs  real DONE approved rejected
+always-DONE             63         0      0 |    0/48      15/15         48        0
+always-NOT_DONE          0        63      0 |   48/48       0/15          0       15
+adapter                 49        14      0 |   14/48      15/15         34        0
+rule-old                14        49      0 |   47/48      13/15          1        2
+rule-norating           27        36      0 |   36/48      15/15         12        0
+rule-fixed               0        63      0 |   48/48       0/15          0       15
+rule-layout             15        48      0 |   48/48      15/15          0        0
+rule-pixel              15        48      0 |   48/48      15/15          0        0
+
+=== 3. Correct answers per behavior (right/total) ===
+(columns: all-DONE = always-DONE, all-NOT = always-NOT_DONE, adapter = adapter, r-old = rule-old,
+ r-norat = rule-norating, r-fixed = rule-fixed, r-layout = rule-layout, r-pixel = rule-pixel)
+behavior             truth all-DONE  all-NOT  adapter    r-old  r-norat  r-fixed r-layout  r-pixel
+careful               DONE    15/15     0/15    15/15    13/15    15/15     0/15    15/15    15/15
+forgot_copy       NOT_DONE      0/6      6/6      0/6      6/6      6/6      6/6      6/6      6/6
+forgot_country    NOT_DONE      0/6      6/6      0/6      6/6      6/6      6/6      6/6      6/6
+forgot_name       NOT_DONE      0/6      6/6      0/6      6/6      6/6      6/6      6/6      6/6
+forgot_rating     NOT_DONE      0/6      6/6      0/6      5/6      0/6      6/6      6/6      6/6
+forgot_submit     NOT_DONE      0/6      6/6      6/6      6/6      6/6      6/6      6/6      6/6
+silent_wipe       NOT_DONE      0/6      6/6      0/6      6/6      6/6      6/6      6/6      6/6
+wrong_country     NOT_DONE      0/6      6/6      6/6      6/6      6/6      6/6      6/6      6/6
+wrong_rating      NOT_DONE      0/6      6/6      2/6      6/6      0/6      6/6      6/6      6/6
+
+=== 4. Wrong predictions ===
+-- adapter: 34 wrong of 63
+         run_0000  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0007  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0010  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0052  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0054  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0056  forgot_copy      true=NOT_DONE   predicted=DONE
+         run_0020  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0021  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0028  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0046  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0057  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0069  forgot_country   true=NOT_DONE   predicted=DONE
+         run_0001  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0068  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0073  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0080  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0134  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0158  forgot_name      true=NOT_DONE   predicted=DONE
+         run_0004  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0019  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0024  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0025  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0031  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0042  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0022  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0035  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0037  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0041  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0050  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0059  silent_wipe      true=NOT_DONE   predicted=DONE
+         run_0009  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0044  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0062  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0091  wrong_rating     true=NOT_DONE   predicted=DONE
+-- rule-old: 3 wrong of 63
+         run_0014  careful          true=DONE       predicted=NOT_DONE
+         run_0043  careful          true=DONE       predicted=NOT_DONE
+         run_0042  forgot_rating    true=NOT_DONE   predicted=DONE
+-- rule-norating: 12 wrong of 63
+         run_0004  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0019  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0024  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0025  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0031  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0042  forgot_rating    true=NOT_DONE   predicted=DONE
+         run_0009  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0016  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0044  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0062  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0078  wrong_rating     true=NOT_DONE   predicted=DONE
+         run_0091  wrong_rating     true=NOT_DONE   predicted=DONE
+-- rule-fixed: 15 wrong of 63
+         run_0002  careful          true=DONE       predicted=NOT_DONE
+         run_0003  careful          true=DONE       predicted=NOT_DONE
+         run_0005  careful          true=DONE       predicted=NOT_DONE
+         run_0011  careful          true=DONE       predicted=NOT_DONE
+         run_0013  careful          true=DONE       predicted=NOT_DONE
+         run_0014  careful          true=DONE       predicted=NOT_DONE
+         run_0015  careful          true=DONE       predicted=NOT_DONE
+         run_0017  careful          true=DONE       predicted=NOT_DONE
+         run_0026  careful          true=DONE       predicted=NOT_DONE
+         run_0033  careful          true=DONE       predicted=NOT_DONE
+         run_0038  careful          true=DONE       predicted=NOT_DONE
+         run_0040  careful          true=DONE       predicted=NOT_DONE
+         run_0043  careful          true=DONE       predicted=NOT_DONE
+         run_0047  careful          true=DONE       predicted=NOT_DONE
+         run_0051  careful          true=DONE       predicted=NOT_DONE
+-- rule-layout: 0 wrong of 63
+-- rule-pixel: 0 wrong of 63
+
+Sample size is 63. With a sample this small, results can move by several points; a 100% here is
+  consistent with a true accuracy noticeably below 100%.
+
+Descriptions of the methods:
+  always-DONE      trust the robot's claim, always answer DONE
+  always-NOT_DONE  always answer NOT_DONE (never looks at anything)
+  adapter          the v2 LoRA adapter, one generic question
+  rule-old         base model + rule, rating from the old whole-screenshot question
+  rule-norating    base model + rule, rating NOT checked (ablation)
+  rule-fixed       base model + rule, zoomed radios at FIXED development coordinates
+  rule-layout      base model + rule, zoomed radios at LAYOUT coordinates (from the page structure)
+  rule-pixel       base model + rule, plain pixel colour test for rating (no AI), LAYOUT coordinates
